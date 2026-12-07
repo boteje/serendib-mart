@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SerendibMart — Authentic Sri Lankan Crafts, Tea & Everyday Essentials</title>
+  <meta name="description" content="Shop curated Sri Lankan products, single-estate Ceylon tea, Alba cinnamon, handloom fashion, Ayurveda care, and modern electronics with free islandwide delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 1. Top Announcement Bar -->
+  <div id="announcement-bar" class="announcement-bar" role="region" aria-label="Store promotions">
+    <div class="container announcement-inner">
+      <p class="announcement-text">
+        <span>Islandwide Free Delivery on orders over <strong>Rs. 5,000</strong></span>
+        <span class="announcement-dot" aria-hidden="true">•</span>
+        <span>Colombo Same-Day Dispatch</span>
+        <button id="copy-promo-btn" class="promo-chip" type="button" title="Copy promo code">
+          Code: <strong>SERENDIB10</strong>
+        </button>
+      </p>
+      <button id="dismiss-announcement" class="announcement-close" type="button" aria-label="Dismiss announcement">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 1. Professional Header -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <a href="#hero" class="brand-logo" aria-label="SerendibMart Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="#165DFF" />
+            <path d="M16 7C13.8 11.2 12 14.2 12 17.2C12 19.8 13.8 22 16 22C18.2 22 20 19.8 20 17.2C20 14.2 18.2 11.2 16 7Z" fill="#FFFFFF" />
+            <path d="M9.5 13.5C9.5 17.4 11.8 20.6 15 21.8C12.2 21.2 8.2 19.2 7.5 15.6C7.2 14.4 8.2 13.3 9.5 13.5Z" fill="#FFFFFF" fill-opacity="0.85" />
+            <path d="M22.5 13.5C22.5 17.4 20.2 20.6 17 21.8C19.8 21.2 23.8 19.2 24.5 15.6C24.8 14.4 23.8 13.3 22.5 13.5Z" fill="#FFFFFF" fill-opacity="0.85" />
+            <circle cx="16" cy="24.5" r="2" fill="#FF7D00" />
+          </svg>
+        </span>
+        <span class="brand-name">Serendib<span class="brand-accent">Mart</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#featured" class="nav-link">Featured</a>
+        <a href="#why-choose-us" class="nav-link">Why Us</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#footer" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-search" role="search">
+        <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="product-search" type="search" placeholder="Search tea, batik, spices, tech..." aria-label="Search products" autocomplete="off" />
+        <button id="clear-search-btn" class="clear-search-btn" type="button" aria-label="Clear search" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button id="wishlist-header-btn" class="icon-btn" type="button" aria-label="View saved items">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span id="wishlist-count" class="badge-dot badge-blue" hidden>0</span>
+        </button>
+
+        <button id="account-btn" class="icon-btn" type="button" aria-label="User account">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+
+        <button id="cart-open-btn" class="cart-btn" type="button" aria-label="Open shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-label">Cart</span>
+          <span id="cart-count" class="badge-pill">2</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <div class="mobile-search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="mobile-product-search" type="search" placeholder="Search products..." aria-label="Search products on mobile" />
+        </div>
+        <div class="mobile-links">
+          <a href="#hero" class="mobile-nav-link">Home</a>
+          <a href="#categories" class="mobile-nav-link">Categories</a>
+          <a href="#featured" class="mobile-nav-link">Featured Products</a>
+          <a href="#why-choose-us" class="mobile-nav-link">Why Choose Us</a>
+          <a href="#reviews" class="mobile-nav-link">Customer Reviews</a>
+          <a href="#footer" class="mobile-nav-link">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-bg-media" aria-hidden="true">
+            <img src="assets/hero-banner.jpg" alt="" class="hero-bg-img" />
+            <div class="hero-scrim"></div>
+          </div>
+
+          <div class="hero-content">
+            <p class="hero-kicker">Curated Sri Lankan Marketplace</p>
+            <h1 class="hero-title">Authentic Island Craft &amp; Everyday Essentials</h1>
+            <p class="hero-subtitle">
+              Shop single-estate Ceylon tea, true Alba cinnamon, Matale handloom apparel, and reliable everyday tech—sourced directly from trusted Sri Lankan makers and delivered across all 25 districts.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#featured" class="btn btn-accent btn-lg">
+                <span>Shop Now</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#categories" class="btn btn-outline-primary btn-lg">Browse Categories</a>
+            </div>
+
+            <div class="hero-metrics" aria-label="Store highlights">
+              <div class="metric-item"><strong>18,000+</strong><span>Orders Delivered</span></div>
+              <div class="metric-divider" aria-hidden="true"></div>
+              <div class="metric-item"><strong>4.9 / 5</strong><span>Verified Rating</span></div>
+              <div class="metric-divider" aria-hidden="true"></div>
+              <div class="metric-item"><strong>25 Districts</strong><span>Cash on Delivery</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Categories Section -->
+    <section id="categories" class="section categories-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">Explore essentials handpicked for modern Sri Lankan living</p>
+          </div>
+          <a href="#featured" class="section-link" id="reset-category-link">
+            View all products
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+        </div>
+
+        <div class="categories-grid" role="list">
+          <button class="category-card" type="button" data-category="Tea & Spices" role="listitem">
+            <span class="category-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" y1="2" x2="6" y2="4"></line><line x1="10" y1="2" x2="10" y2="4"></line><line x1="14" y1="2" x2="14" y2="4"></line></svg></span>
+            <span class="category-name">Tea &amp; Spices</span>
+            <span class="category-count">18 products</span>
+          </button>
+          <button class="category-card" type="button" data-category="Fashion" role="listitem">
+            <span class="category-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span>
+            <span class="category-name">Handloom &amp; Fashion</span>
+            <span class="category-count">24 products</span>
+          </button>
+          <button class="category-card" type="button" data-category="Home & Ayurveda" role="listitem">
+            <span class="category-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg></span>
+            <span class="category-name">Ayurveda &amp; Care</span>
+            <span class="category-count">14 products</span>
+          </button>
+          <button class="category-card" type="button" data-category="Home & Ayurveda" role="listitem">
+            <span class="category-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span>
+            <span class="category-name">Home &amp; Artisan</span>
+            <span class="category-count">16 products</span>
+          </button>
+          <button class="category-card" type="button" data-category="Electronics" role="listitem">
+            <span class="category-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg></span>
+            <span class="category-name">Electronics &amp; Audio</span>
+            <span class="category-count">21 products</span>
+          </button>
+          <button class="category-card" type="button" data-category="Tea & Spices" role="listitem">
+            <span class="category-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg></span>
+            <span class="category-name">Gift Hampers</span>
+            <span class="category-count">9 hampers</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Featured Products Section -->
+    <section id="featured" class="section products-section">
+      <div class="container">
+        <div class="section-header products-header">
+          <div>
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Best-selling Sri Lankan craftsmanship and everyday favorites</p>
+          </div>
+          <div class="products-controls">
+            <div class="filter-tabs" role="tablist" aria-label="Filter products by category">
+              <button class="filter-tab active" type="button" data-filter="All" role="tab" aria-selected="true">All</button>
+              <button class="filter-tab" type="button" data-filter="Tea & Spices" role="tab" aria-selected="false">Tea &amp; Spices</button>
+              <button class="filter-tab" type="button" data-filter="Fashion" role="tab" aria-selected="false">Fashion</button>
+              <button class="filter-tab" type="button" data-filter="Home & Ayurveda" role="tab" aria-selected="false">Home &amp; Ayurveda</button>
+              <button class="filter-tab" type="button" data-filter="Electronics" role="tab" aria-selected="false">Electronics</button>
+            </div>
+            <div class="sort-wrap">
+              <label for="sort-select" class="sr-only">Sort products</label>
+              <select id="sort-select" class="sort-select">
+                <option value="popular">Sort: Popular</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="products-grid" class="products-grid"></div>
+        <div id="empty-products" class="empty-state" hidden>
+          <p class="empty-title">No matching products found</p>
+          <p class="empty-desc">Try clearing your search or selecting a different category filter.</p>
+          <button id="clear-filters-btn" class="btn btn-primary" type="button">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Why Choose Us Section -->
+    <section id="why-choose-us" class="section trust-section">
+      <div class="container">
+        <div class="section-header centered">
+          <div>
+            <h2 class="section-title">Why Shop with SerendibMart</h2>
+            <p class="section-subtitle">Built for reliability, transparency, and effortless shopping across Sri Lanka</p>
+          </div>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card">
+            <div class="trust-icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="1" y="3" width="15" height="13" rx="2"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
+            <h3 class="trust-title">Free Islandwide Delivery</h3>
+            <p class="trust-desc">Enjoy free express delivery on orders above Rs. 5,000 to Colombo, Kandy, Galle, Jaffna, and all 25 districts with live SMS updates.</p>
+          </article>
+          <article class="trust-card">
+            <div class="trust-icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg></div>
+            <h3 class="trust-title">100% Secure Payment</h3>
+            <p class="trust-desc">Protected 256-bit SSL checkout supporting Visa, Mastercard, LankaQR, FriMi, Genie, and convenient Cash on Delivery at your door.</p>
+          </article>
+          <article class="trust-card">
+            <div class="trust-icon-wrap trust-icon-orange"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 10h.01"></path><path d="M12 10h.01"></path><path d="M16 10h.01"></path></svg></div>
+            <h3 class="trust-title">24/7 Local Support</h3>
+            <p class="trust-desc">Dedicated Colombo customer care team ready anytime via WhatsApp, phone, or live chat in English, Sinhala, and Tamil.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Customer Testimonials Section -->
+    <section id="reviews" class="section testimonials-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Loved by Shoppers Islandwide</h2>
+            <p class="section-subtitle">Verified feedback from customers in Colombo, Kandy, and Galle</p>
+          </div>
+          <div class="rating-summary">
+            <span class="rating-stars" aria-label="4.9 out of 5 stars">★★★★★</span>
+            <span><strong>4.9</strong> average from 2,400+ reviews</span>
+          </div>
+        </div>
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="testimonial-top"><div class="stars">★★★★★</div><span class="verified-tag">Verified Buyer</span></div>
+            <blockquote class="testimonial-quote">“Ordered the Ceylon Reserve Tea tin and Alba spice trio as gifts for family visiting from abroad. Packaging was immaculate and it arrived in Colombo 05 the very same evening.”</blockquote>
+            <div class="testimonial-author"><span class="author-avatar">KP</span><div><p class="author-name">Kavindi Perera</p><p class="author-location">Colombo 05 • Tea &amp; Spices</p></div></div>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-top"><div class="stars">★★★★★</div><span class="verified-tag">Verified Buyer</span></div>
+            <blockquote class="testimonial-quote">“Finally a Sri Lankan online store with clean design, transparent LKR pricing, and genuine local brands. Paying via LankaQR took seconds and my handloom shirt fits wonderfully.”</blockquote>
+            <div class="testimonial-author"><span class="author-avatar avatar-orange">DR</span><div><p class="author-name">Dinesh Rajapakse</p><p class="author-location">Kandy • Handloom &amp; Fashion</p></div></div>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-top"><div class="stars">★★★★★</div><span class="verified-tag">Verified Buyer</span></div>
+            <blockquote class="testimonial-quote">“Customer support answered my WhatsApp question within two minutes and arranged Cash on Delivery to Galle within 48 hours. The coconut shell bowls and skincare serum are gorgeous.”</blockquote>
+            <div class="testimonial-author"><span class="author-avatar">FN</span><div><p class="author-name">Farhana Nazeer</p><p class="author-location">Galle • Ayurveda &amp; Home</p></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Clean Footer -->
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#hero" class="brand-logo footer-logo">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="#165DFF" />
+                <path d="M16 7C13.8 11.2 12 14.2 12 17.2C12 19.8 13.8 22 16 22C18.2 22 20 19.8 20 17.2C20 14.2 18.2 11.2 16 7Z" fill="#FFFFFF" />
+                <circle cx="16" cy="24.5" r="2" fill="#FF7D00" />
+              </svg>
+            </span>
+            <span class="brand-name text-white">Serendib<span class="brand-accent">Mart</span></span>
+          </a>
+          <p class="footer-desc">Connecting discerning shoppers with authentic Sri Lankan tea estates, independent artisans, and quality everyday essentials—delivered fast islandwide.</p>
+          <div class="social-links" aria-label="Social media">
+            <a href="#footer" class="social-btn" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="#footer" class="social-btn" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="#footer" class="social-btn" aria-label="TikTok"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg></a>
+            <a href="#footer" class="social-btn" aria-label="WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="#featured">Featured Products</a></li>
+            <li><a href="#categories">Ceylon Tea &amp; Spices</a></li>
+            <li><a href="#categories">Handloom &amp; Fashion</a></li>
+            <li><a href="#categories">Ayurveda Skincare</a></li>
+            <li><a href="#categories">Electronics &amp; Audio</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Customer Care</h3>
+          <ul class="footer-links">
+            <li><a href="#why-choose-us">Islandwide Delivery</a></li>
+            <li><a href="#why-choose-us">Track Your Order</a></li>
+            <li><a href="#why-choose-us">7-Day Easy Returns</a></li>
+            <li><a href="#reviews">Customer Reviews</a></li>
+            <li><a href="#footer">Seller Partnerships</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact-col">
+          <h3 class="footer-heading">Visit &amp; Contact</h3>
+          <ul class="footer-contact-list">
+            <li>No. 42, Galle Road, Colombo 03, Sri Lanka</li>
+            <li><a href="tel:+94112345678">+94 11 234 5678</a> (24/7 Support)</li>
+            <li><a href="mailto:hello@serendibmart.lk">hello@serendibmart.lk</a></li>
+          </ul>
+          <form id="newsletter-form" class="newsletter-form" novalidate>
+            <label for="newsletter-email" class="sr-only">Email address for updates</label>
+            <input id="newsletter-email" type="email" placeholder="Get 10% off your first order" required />
+            <button type="submit" class="btn btn-accent btn-sm">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 SerendibMart (Pvt) Ltd. Registered in Sri Lanka. All rights reserved.</p>
+        <div class="payment-methods" aria-label="Accepted payment methods">
+          <span class="payment-badge">VISA</span>
+          <span class="payment-badge">Mastercard</span>
+          <span class="payment-badge payment-qr">LankaQR</span>
+          <span class="payment-badge">FriMi</span>
+          <span class="payment-badge">Genie</span>
+          <span class="payment-badge">Cash on Delivery</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-header">
+      <h2 id="cart-title">Your Shopping Cart</h2>
+      <button id="cart-close-btn" class="icon-btn" type="button" aria-label="Close shopping cart">×</button>
+    </div>
+    <div class="free-shipping-bar">
+      <p id="shipping-progress-text" class="shipping-text"></p>
+      <div class="progress-track"><div id="shipping-progress-fill" class="progress-fill"></div></div>
+    </div>
+    <div id="cart-items-list" class="cart-items-list"></div>
+    <div class="drawer-footer">
+      <div class="cart-summary-row"><span>Subtotal</span><strong id="cart-subtotal">Rs. 0</strong></div>
+      <div class="cart-summary-row sub-note"><span>Delivery</span><span id="cart-delivery-fee">Free</span></div>
+      <button id="checkout-btn" class="btn btn-accent btn-full" type="button">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <div id="quickview-backdrop" class="modal-backdrop" hidden>
+    <div id="quickview-modal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+      <button id="qv-close-btn" class="modal-close" type="button" aria-label="Close quick view">×</button>
+      <div id="qv-body" class="qv-body"></div>
+    </div>
+  </div>
+
+  <div id="account-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+      <button id="account-close-btn" class="modal-close" type="button" aria-label="Close account dialog">×</button>
+      <div class="account-box">
+        <h2 id="account-modal-title">Sign in to SerendibMart</h2>
+        <p class="account-sub">Track islandwide deliveries, manage saved items, and check out faster.</p>
+        <form id="account-form" class="account-form">
+          <label for="login-email">Email or Mobile (+94)</label>
+          <input id="login-email" type="text" placeholder="kavindi@example.lk" required />
+          <label for="login-pass">Password</label>
+          <input id="login-pass" type="password" placeholder="••••••••" required />
+          <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
